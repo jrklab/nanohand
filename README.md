@@ -1,0 +1,159 @@
+# Hamsa
+
+Hamsa is the software required to control a robot hand built by [The Robot Studio](https://www.therobotstudio.com/), developed in collaboration with [Silicon Highway](https://www.siliconhighwaydirect.com/). It is designed to run on linux. The software consists in a cpp library (that communicates with the servos over serial) and python bindings for said library.
+
+Hamsa also contains a python module for running a mimicking demo, where the robot hand can copy one of five gestures that it sees through the camera:
+* Stop (open palm)
+* Fist
+* OK
+* Peace
+* Pan (index pointing)
+
+Examples of these gestures are shown [here](https://github.com/NVIDIA-AI-IOT/trt_pose_hand/blob/main/images/gesture_classification.gif).
+
+## Installation
+For the mimicking demo, in order to detect what gesture the hand sees before it, we use the [trt_pose_hand](https://github.com/NVIDIA-AI-IOT/trt_pose_hand) model. This depends on [trt_pose](https://github.com/NVIDIA-AI-IOT/trt_pose) (which itself has a tree of dependencies). To use the CSI camera we will also need [jetcam](https://github.com/NVIDIA-AI-IOT/jetcam) and to open the notebooks we need to install [JupyterLab](https://jupyter.org/). 
+
+We have created an image of the nano JetPack 4.5.1 with the above packages already installed. Find it [here](link_goes_here) and flash it onto a 32 GB (or higher) SD card using a tool such as [Etcher](https://www.balena.io/etcher/). 
+
+After flashing it, pop the SD card into the jetson nano and boot it up. You can control the jetson over ssh or you can plug a keyboard, mouse and monitor directly into the jetson. The username will be `jetson` and password will be `hamsa`. You can then find the above packages as well as hamsa itself in the directory `/home/jetson/robothand`.
+
+See [docs/disk_image.md](docs/disk_image.md) for how to reproduce this image.
+
+### Firmware calibration
+At this point we will need to update the `src/cpp/Finger.h` file
+with your values noted down from [servo calibration](docs/servo_calibration.md)
+and then run `make` in `~/robothand/hamsa`:
+```bash
+cd ~/robothand/hamsa
+make
+```
+
+## Setting up the hand
+Power the servos by plugging in the barrel connector to the URT-1 board. Connect the URT-1 board to the jetson using a microUSB to USB cable. If you have successfully powered the servos then the board will have one light shining, else it will be two.
+
+Boot up (or reboot) the jetson. The hand should now appear at `/dev/ttyUSB0`.
+
+Check that everything is working by running the pose sequence:
+
+```bash
+cd ~/robothand/hamsa/src
+python3 hamsa/poses.py
+```
+
+## Demo
+
+In this section we explain how to implement the mimicking demo, where the robot hand will copy a gesture that it views through the camera. The performance of the image recognition model seems to depend quite heavily on the lighting and background to the human hand. See [docs/image_recognition.md](docs/image_recognition.md) for some examples. 
+
+You can either run the mimicking demo from the console or within a jupyter notebook.  
+
+### Console
+
+Open a python console in `~/robothand/hamsa/src`:  
+```bash
+cd ~/robothand/hamsa/src
+python3
+```
+We need to add the directory containing the the `trt_pose_hand` model
+the system path to be able to import it  
+```python
+import sys
+sys.path.append('../../trt_pose_hand/')
+```
+Now we can import mimic and hamsa
+```python
+from hamsa import mimic
+from hamsa import firmware
+```
+before we can run mimic we need to setup a few things, 
+first we shall get an instance of the model (this takes a few
+minutes to load).  
+**Note** this command requires internet access. 
+**Note 2** this will consume almost all physical memory, causing 
+any GUI window to perform slow
+```python
+hand_model = mimic.get_pose_model()
+```
+Then we setup the camera
+```python
+camera_and_container = mimic.get_camera_and_container(hand_model)
+```
+get an instance of the hand
+```python
+hand = firmware.Hand()
+```
+And finally run mimic! This will activate the camera and begin detecting any hand poses it sees. If it sees one of the five listed above the robot hand will mimic that pose.
+```python
+mimic.run_mimic(hand, hand_model, camera_and_container)
+```
+When you are done run `Ctl+C` to stop the command.  
+
+Whilst the command is running you will probably want to view what the camera sees. To do this run the following in a separate terminal:
+
+```bash
+feh -R 1 ~/robothand/hamsa/src/jetcam.jpeg
+```
+
+We specify a low refresh rate of 1 s (using `-R 1`) to try and avoid memory issues.
+
+### Notebook
+To run the mimicking demo from the notebook, open it up:
+```bash
+jupyter notebook ~/robothand/hamsa/notebooks/gesture_mimick.ipynb
+```
+Run each cell in order. The final one actually initiates the demo.
+## Hamsa
+For those of you who wish to go beyond the mimicking demo, we detail here how to use hamsa more generally.
+As with the demo, we must import the `hamsa` firmware:
+```python
+from hamsa import firmware
+```
+
+Then create the object we will use to control the hand (here we call the object `hand`):
+
+```python
+hand = firmware.Hand()
+```
+
+Each finger has two servos associated with it: one for curling it and one for wiggling it (i.e. moving it from side-to-side). Let's consider each in turn.
+
+### Curling
+Hamsa provides a seperate function for curling each finger. These functions following the naming scheme <code>curl_<em>finger</em></code> where <em>finger</em> is to be replaced by one of the following:
+  * thumb
+  * index
+  * middle
+  * ring
+  * pinky
+
+These functions take two arguments: the ratio by which the finger should be curled and how long the curl should take. The former varies between 0 and 1 (with 1 being fully outstretched) and the latter is given in milliseconds.
+
+So for example, to fully curl the pinky finger inwards in 1.5 s run:
+
+```python
+hand.curl_pinky(0, 1500)
+```
+or to the curl the middle finger halfway in 0.7 s run:
+```python
+hand.curl_middle(0.5, 700)
+```
+### Wiggling
+The syntax for wiggling is the same as curling but now the functions are labelled as <code>wiggle_<em>finger</em></code>. In the first argument, 0 corresponds to the finger being fully to the left (i.e. furthest away from the thumb) and 1 to the right.
+
+So for example, to wiggle the middle finger fully to the left in 0.65 s run:
+
+```python
+hand.wiggle_middle(0, 650)
+```
+
+or to wiggle the index 70% to the right in 2 s run:
+
+```python
+hand.wiggle_index(.7, 2000)
+```
+### Wrist
+Finally there is a function for curling the wrist. It follows the same syntax as the previous functions: 0 corresponds to fully forwards and 1 corresponds to fully back.
+
+For example, to curl the wrist 70% back in 2.5 s, run:
+```python
+hand.curl_wrist(0.7, 2500)
+```

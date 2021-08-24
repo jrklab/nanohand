@@ -12,6 +12,7 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  */
+// Modifications were made to this file for Hamsa 
 /*
  * Serial.cpp
  * ����ͨ�Žӿ�
@@ -24,51 +25,91 @@
 
 CSerial::CSerial()
 {
-	IOTimeOut = 2;
-	pSerial = NULL;
+    IOTimeOut = 2;
+    USB = open( "/dev/ttyUSB0", O_RDWR| O_NOCTTY| O_NONBLOCK );
+    struct termios tty;
+    struct termios tty_old;
+    memset (&tty, 0, sizeof tty);
+
+    /* Error Handling */
+    if ( tcgetattr ( USB, &tty ) != 0 ) {
+    std::cout << "Error " << errno << " from tcgetattr: " << strerror(errno) << std::endl;
+    }
+
+    /* Save old tty parameters */
+    tty_old = tty;
+
+    /* Set Baud Rate */
+    cfsetospeed (&tty, B1000000);
+    cfsetispeed (&tty, B1000000);
+
+    // These settings taken from https://stackoverflow.com/questions/18108932/reading-and-writing-to-serial-port-in-c-on-linux
+    // No idea what they do but they seem to be needed for meaningful reads
+
+    /* Setting other Port Stuff */
+    tty.c_cflag     &=  ~PARENB;            // Make 8n1
+    tty.c_cflag     &=  ~CSTOPB;
+    tty.c_cflag     &=  ~CSIZE;
+    tty.c_cflag     |=  CS8;
+    tty.c_cflag     &=  ~CRTSCTS;           // no flow control
+    tty.c_cc[VMIN]   =  1;                  // read doesn't block
+    tty.c_cc[VTIME]  =  5;                  // 0.5 seconds read timeout
+    tty.c_cflag     |=  CREAD | CLOCAL;     // turn on READ & ignore ctrl lines
+    /* Make raw */
+    cfmakeraw(&tty);
+
+    // Flush Port, then applies attributes
+    tcflush( USB, TCIFLUSH );
+    if ( tcsetattr ( USB, TCSANOW, &tty ) != 0) {
+    std::cout << "Error " << errno << " from tcsetattr" << std::endl;
+    }
+
 }
 
 
 int CSerial::readSerial(unsigned char *nDat, int nLen)
 {
-	int Size = 0;
-	int ComData;
-	unsigned long t_begin = millis();
-	unsigned long t_user;
-	while(1){
-		ComData = pSerial->read();
-		if(ComData!=-1){
-			if(nDat){
-				nDat[Size] = ComData;
-			}
-			Size++;
-			t_begin = millis();
-		}
-		if(Size>=nLen){
-			break;
-		}
-		t_user = millis() - t_begin;
-		if(t_user>IOTimeOut){
-			break;
-		}
-	}
-	return Size;
+    using std::chrono::high_resolution_clock;
+    using std::chrono::duration_cast;
+    using std::chrono::duration;
+    using std::chrono::milliseconds;
+
+    auto tStart = high_resolution_clock::now();
+
+    int bit_read= 0,
+    size = 0;
+    unsigned char buf = '\0';
+    auto tNow = high_resolution_clock::now();
+    auto tUser = duration_cast<milliseconds>(tNow - tStart);
+
+    do {
+        bit_read= read( USB, &buf, 1 );
+        if (bit_read==1) {
+            nDat[size] = buf;
+            size += bit_read;
+            tStart = high_resolution_clock::now();
+        }
+        tNow = high_resolution_clock::now();
+        tUser = duration_cast<milliseconds>(tNow - tStart);
+    } while( size<nLen && tUser.count()<(signed)IOTimeOut*100);
+
+    return size;
 }
 
 int CSerial::writeSerial(unsigned char *nDat, int nLen)
 {
-	if(nDat==NULL){
-		return 0;
-	}
-	return pSerial->write(nDat, nLen);
+    if(nDat==NULL){
+        return 0;
+    }
+    return write(USB, nDat, nLen);
 }
 
 int CSerial::writeSerial(unsigned char bDat)
 {
-	return pSerial->write(&bDat, 1);
+    return write(USB, &bDat, 1);
 }
 
 void CSerial::flushSerial()
 {
-	while(pSerial->read()!=-1);
+    tcflush( USB, TCIFLUSH );
 }

@@ -12,6 +12,7 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  */
+// Modifications were made to this file for Hamsa 
 /*
  * Serial.h
  * ����ͨ�Žӿ�
@@ -23,23 +24,27 @@
 #define _SERILA_H
 
 
-#if defined(ARDUINO) && ARDUINO >= 100
-#include "Arduino.h"
-#else
-#include "WProgram.h"
-#endif
+#include <iostream>
+#include <stdio.h>      // standard input / output functions
+#include <stdlib.h>
+#include <string.h>     // string function definitions
+#include <unistd.h>     // UNIX standard function definitions
+#include <fcntl.h>      // File control definitions
+#include <errno.h>      // Error number definitions
+#include <termios.h>    // POSIX terminal control definitions
+#include <chrono>		// For timeout on read
 
 class CSerial
 {
 public:
-	CSerial(void);
-	virtual int writeSerial(unsigned char *nDat, int nLen);
-	virtual int readSerial(unsigned char *nDat, int nLen);
-	virtual int writeSerial(unsigned char bDat);
-	virtual void flushSerial();
+    CSerial();
+    virtual int writeSerial(unsigned char *nDat, int nLen);
+    virtual int readSerial(unsigned char *nDat, int nLen);
+    virtual int writeSerial(unsigned char bDat);
+    virtual void flushSerial();
 public:
-	unsigned long int IOTimeOut;
-	HardwareSerial *pSerial;
+    unsigned long int IOTimeOut;
+    int USB;
 };
 
 #endif
