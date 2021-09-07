@@ -46,6 +46,7 @@ build-job:       # This job runs in the build stage, which runs first.
     - sudo umount mnt/root/install.sh
     - sudo umount mnt
     - sudo losetup -d $l_dev
+    - rm -rf mnt
     - sync
   tags:
     - tx2
