@@ -40,11 +40,11 @@ build-job:       # This job runs in the build stage, which runs first.
     - sudo mount --bind /proc mnt/proc
     - sudo touch mnt/root/install.sh
     - sudo mount --bind ../scripts/CI/install.sh mnt/root/install.sh
-    - sudo umount /home/codething/imagine/mnt/run/resolvconf/resolv.conf
-    - sudo umount /home/codething/imagine/mnt/dev
-    - sudo umount /home/codething/imagine/mnt/proc
-    - sudo umount /home/codething/imagine/mnt/root/install.sh
-    - sudo umount /home/codething/imagine/mnt
+    - sudo umount mnt/run/resolvconf/resolv.conf
+    - sudo umount mnt/dev
+    - sudo umount mnt/proc
+    - sudo umount mnt/root/install.sh
+    - sudo umount mnt
     - sudo losetup -d $l_dev
     - sync
   tags:
