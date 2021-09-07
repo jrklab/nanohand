@@ -5,19 +5,19 @@ mkdir -p build
 cd build
 # General packages
 apt-get install -y \
-        libopenblas-base \
-        libopenmpi-dev \
-        libjpeg-dev \
-        zlib1g-dev \
-        libpython3-dev \
-        libavcodec-dev \
-        libavformat-dev \
-        libswscale-dev \
-        libffi-dev \
-        gfortran \
-        libopenblas-dev \
-        liblapack-dev \
-	feh
+		libopenblas-base \
+		libopenmpi-dev \
+		libjpeg-dev \
+		zlib1g-dev \
+		libpython3-dev \
+		libavcodec-dev \
+		libavformat-dev \
+		libswscale-dev \
+		libffi-dev \
+		gfortran \
+		libopenblas-dev \
+		liblapack-dev \
+		feh
 # Python packages
 apt-get install -y python3-pip python3-numpy python3-tqdm python3-traitlets python3-ipywidgets cython3
 apt-get install -y python3-matplotlib
