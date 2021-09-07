@@ -25,11 +25,17 @@ build-job:       # This job runs in the build stage, which runs first.
     - hostname
     - echo $USER
     - echo $PWD
-    - wget -q https://developer.nvidia.com/embedded/l4t/r32_release_v5.1/r32_release_v5.1/jeston_nano/jetson-nano-jp451-sd-card-image.zip
+    - mkdir -p build_img
+    - mkdir -p build_img/mnt
+    - cd build_img
+    - [ -e jetson-nano-jp451-sd-card-image.zip ] || wget -q https://developer.nvidia.com/embedded/l4t/r32_release_v5.1/r32_release_v5.1/jeston_nano/jetson-nano-jp451-sd-card-image.zip
     - unzip jetson-nano-jp451-sd-card-image.zip
     - l_dev=$(losetup -P -f --show sd-blob-b01.img)
   tags:
     - tx2
+  cache:
+    - paths: 
+      - build_img/jetson-nano-jp451-sd-card-image.zip
 
       #unit-test-job:   # This job runs in the test stage.
       #  stage: test    # It only starts when the job in the build stage completes successfully.
