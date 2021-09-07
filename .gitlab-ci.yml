@@ -28,7 +28,7 @@ build-job:       # This job runs in the build stage, which runs first.
     - mkdir -p build_img
     - mkdir -p build_img/mnt
     - cd build_img
-    - [ -e jetson-nano-jp451-sd-card-image.zip ] || wget -q https://developer.nvidia.com/embedded/l4t/r32_release_v5.1/r32_release_v5.1/jeston_nano/jetson-nano-jp451-sd-card-image.zip
+    - '[ -e jetson-nano-jp451-sd-card-image.zip ] || wget -q https://developer.nvidia.com/embedded/l4t/r32_release_v5.1/r32_release_v5.1/jeston_nano/jetson-nano-jp451-sd-card-image.zip'
     - unzip jetson-nano-jp451-sd-card-image.zip
     - l_dev=$(losetup -P -f --show sd-blob-b01.img)
   tags:
