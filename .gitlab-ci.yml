@@ -36,7 +36,7 @@ build-job:       # This job runs in the build stage, which runs first.
     - l_dev=$(sudo losetup -P -f --show sd-blob-b01.img)
     - echo $l_dev
     - sudo sgdisk $l_dev -e
-    - sudo parted /dev/loop1 resizepart 1 20GB
+    - sudo parted -s /dev/loop1 resizepart 1 20GB
     - sudo mount ${l_dev}p1 mnt
     - sudo mount --bind /run/resolvconf/resolv.conf mnt/run/resolvconf/resolv.conf
     - sudo mount --bind /dev mnt/dev
