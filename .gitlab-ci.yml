@@ -44,7 +44,7 @@ build-job:       # This job runs in the build stage, which runs first.
     - sudo touch mnt/root/install.sh
     - sudo mount --bind ../scripts/CI/install.sh mnt/root/install.sh
     - sudo chmod +x mnt/root/install.sh
-    - sudo chroot mnt/ /root/install.sh
+    - sudo chroot mnt/ /root/install.sh 1> /dev/null
     - sudo umount mnt/run/resolvconf/resolv.conf
     - sudo umount mnt/dev
     - sudo umount mnt/proc
