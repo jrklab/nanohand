@@ -30,7 +30,7 @@ For the mimicking demo, in order to detect what gesture the hand sees before it,
 
 We have created an image of the nano JetPack 4.5.1 with the above packages already installed. Find it [here](https://nx20440.your-storageshare.de/s/oFcbbYfnmYaddgF) and flash it onto a 32 GB (or higher) SD card using a tool such as [Etcher](https://www.balena.io/etcher/). 
 
-After flashing it, pop the SD card into the jetson nano and boot it up. You can control the jetson over ssh or you can plug a keyboard, mouse and monitor directly into the jetson. The username will be `jetson` and password will be `hamsa`. You can then find the above packages as well as hamsa itself in the directory `/home/jetson/robothand`.
+After flashing it, pop the SD card into the jetson nano and boot it up. Plug in a keyboard, mouse and monitor directly into the jetson and then follow the on-screen prompts to setup the OS (in principle you could also do this in [headless mode](https://www.jetsonhacks.com/2019/08/21/jetson-nano-headless-setup/)). Having done this you should then be able to find `hamsa` (and `trt_hand_pose`) in the directory `/home/jetson/robothand`.
 
 See [docs/disk_image.md](docs/disk_image.md) for how to reproduce this image.
 
