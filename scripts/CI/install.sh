@@ -25,7 +25,7 @@ pip3 install pycocotools scikit-learn==0.23.2 pybind11
 # Jetson flavoured torch and torchvision
 if ! `python3 -c 'import torch' 2> /dev/null`
 then 
-	wget https://nvidia.box.com/shared/static/p57jwntv436lfrd78inwl7iml6p13fzh.whl -O torch-1.8.0-cp36-cp36m-linux_aarch64.whl
+	wget -q https://nvidia.box.com/shared/static/p57jwntv436lfrd78inwl7iml6p13fzh.whl -O torch-1.8.0-cp36-cp36m-linux_aarch64.whl
 	pip3 install torch-1.8.0-cp36-cp36m-linux_aarch64.whl
 	rm torch-1.8.0-cp36-cp36m-linux_aarch64.whl
 fi
