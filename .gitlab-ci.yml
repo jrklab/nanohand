@@ -53,11 +53,13 @@ build-job:       # This job runs in the build stage, which runs first.
     - sudo losetup -d $l_dev
     - rm -rf mnt
     - sync
+    - zip hamsa_jp451.zip sd-blob-b01.img
   tags:
     - tx2
   cache:
     - paths: 
       - build_img/jetson-nano-jp451-sd-card-image.zip
+      - build_img/hamsa_jp451.zip
 
       #unit-test-job:   # This job runs in the test stage.
       #  stage: test    # It only starts when the job in the build stage completes successfully.
