@@ -42,6 +42,8 @@ build-job:       # This job runs in the build stage, which runs first.
     - sudo mount --bind /dev mnt/dev
     - sudo mount --bind /proc mnt/proc
     - sudo cp ../scripts/CI/install.sh mnt/root/install.sh
+    - sudo mkdir mnt/etc/skel/hamsa
+    - sudo cp -r ../.git mnt/etc/skel/hamsa/
     - sudo chroot mnt/ /root/install.sh 1> /dev/null
     - sudo umount mnt/run/resolvconf/resolv.conf
     - sudo umount mnt/dev

@@ -78,5 +78,7 @@ sed -i 's,${totalmem}" / 2,${totalmem}" * 3 / 2,' /etc/systemd/nvzramconfig.sh
 mkdir -p /etc/skel/robothand
 [ -e /etc/skel/robothand/trt_pose_hand ] && rm -rf /etc/skel/robothand/trt_pose_hand
 git clone https://github.com/NVIDIA-AI-IOT/trt_pose_hand /etc/skel/robothand/trt_pose_hand
-[ -e /etc/skel/robothand/hamsa ] && rm -rf /etc/skel/robothand/hamsa
-git clone https://gitlab.com/robot-nano-hand/hamsa /etc/skel/robothand/hamsa
+# [ -e /etc/skel/robothand/hamsa ] && rm -rf /etc/skel/robothand/hamsa
+# git clone https://gitlab.com/robot-nano-hand/hamsa /etc/skel/robothand/hamsa
+cd etc/skel/hamsa/
+git reset --hard HEAD
