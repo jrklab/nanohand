@@ -96,7 +96,9 @@ add-hamsa:
     - rm -rf mnt
     - sync
     - zip -q hamsa_jp451.zip sd-blob-b01.img
-
+  tags:
+    - tx2
+    
 deploy-job:      # This job runs in the deploy stage.
   stage: deploy  # It only runs when the jobs in the test stage complete successfully.
   script:
