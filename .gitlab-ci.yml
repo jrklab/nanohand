@@ -99,6 +99,10 @@ add-hamsa:
     - zip -q hamsa_jp451.zip sd-blob-b01.img
   tags:
     - tx2
+  cache:
+    - paths: 
+      - build_img/mutated_jp451.zip
+
 
 deploy-job:      # This job runs in the deploy stage.
   stage: deploy  # It only runs when the jobs in the test stage complete successfully.
