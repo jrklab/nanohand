@@ -14,12 +14,13 @@
 # For more information, see: https://docs.gitlab.com/ee/ci/yaml/index.html#stages
 
 stages:          # List of stages for jobs, and their order of execution
-  - build
+  - mutate-jp
+  - add-hamsa
     #  - test
   - deploy
 
-build-job:       # This job runs in the build stage, which runs first.
-  stage: build
+mutate-jp:       # This job runs in the build stage, which runs first.
+  stage: mutate-jp
   script:
     - echo "Started build"
     - hostname
@@ -42,11 +43,11 @@ build-job:       # This job runs in the build stage, which runs first.
     - sudo mount --bind /run/resolvconf/resolv.conf mnt/run/resolvconf/resolv.conf
     - sudo mount --bind /dev mnt/dev
     - sudo mount --bind /proc mnt/proc
-    - sudo cp ../scripts/CI/install.sh mnt/root/install.sh
+    - sudo cp ../scripts/CI/install_deps.sh mnt/root/install_deps.sh
     - sudo mkdir mnt/etc/skel/robothand
     - sudo mkdir mnt/etc/skel/robothand/hamsa
     - sudo cp -r ../.git mnt/etc/skel/robothand/hamsa/
-    - sudo chroot mnt/ /root/install.sh 1> /dev/null
+    - sudo chroot mnt/ /root/install_deps.sh 1> /dev/null
     - sudo umount mnt/run/resolvconf/resolv.conf
     - sudo umount mnt/dev
     - sudo umount mnt/proc
@@ -54,23 +55,47 @@ build-job:       # This job runs in the build stage, which runs first.
     - sudo losetup -d $l_dev
     - rm -rf mnt
     - sync
-    - zip hamsa_jp451.zip sd-blob-b01.img
+    - zip mutated_jp451.zip sd-blob-b01.img
   tags:
     - tx2
   cache:
     - paths: 
       - build_img/jetson-nano-jp451-sd-card-image.zip
-      - build_img/hamsa_jp451.zip
+      - build_img/mutated_jp451.zip
 
-      #unit-test-job:   # This job runs in the test stage.
-      #  stage: test    # It only starts when the job in the build stage completes successfully.
-      #  script:
-      #    - echo "Should put some test here"
-      #    - hostname
-      #    - echo $USER
-      #    - echo $PWD
-      #  tags:
-      #    - tx2
+add-hamsa:
+  stage: add-hamsa
+  script:
+    - echo "Started build"
+    - hostname
+    - echo $USER
+    - echo $PWD
+    - ls
+    - mkdir -p build_img
+    - mkdir -p build_img/mnt
+    - cd build_img
+    - ls
+    - unzip -q mutated_jp451.zip
+    - l_dev=$(sudo losetup -P -f --show sd-blob-b01.img)
+    - echo $l_dev
+    - sudo mount ${l_dev}p1 mnt
+    - sudo mount --bind /run/resolvconf/resolv.conf mnt/run/resolvconf/resolv.conf
+    - sudo mount --bind /dev mnt/dev
+    - sudo mount --bind /proc mnt/proc
+    - sudo mkdir mnt/etc/skel/robothand/hamsa
+    - sudo cp -r ../.git mnt/etc/skel/robothand/hamsa/
+    - sudo chroot mnt/ <<'EOF'
+    - cd /etc/skel/robothand/hamsa/
+    - git reset --hard HEAD
+    - EOF
+    - sudo umount mnt/run/resolvconf/resolv.conf
+    - sudo umount mnt/dev
+    - sudo umount mnt/proc
+    - sudo umount mnt
+    - sudo losetup -d $l_dev
+    - rm -rf mnt
+    - sync
+    - zip -q hamsa_jp451.zip sd-blob-b01.img
 
 deploy-job:      # This job runs in the deploy stage.
   stage: deploy  # It only runs when the jobs in the test stage complete successfully.
