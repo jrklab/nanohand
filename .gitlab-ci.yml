@@ -83,7 +83,7 @@ add-hamsa:
     - sudo mount --bind /run/resolvconf/resolv.conf mnt/run/resolvconf/resolv.conf
     - sudo mount --bind /dev mnt/dev
     - sudo mount --bind /proc mnt/proc
-    - sudo mkdir mnt/etc/skel/robothand/hamsa
+    - sudo mkdir -p mnt/etc/skel/robothand/hamsa
     - sudo cp -r ../.git mnt/etc/skel/robothand/hamsa/
     - sudo chroot mnt/ <<'EOF'
     - cd /etc/skel/robothand/hamsa/
