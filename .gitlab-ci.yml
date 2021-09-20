@@ -76,6 +76,7 @@ add-hamsa:
     - mkdir -p build_img/mnt
     - cd build_img
     - ls
+    - "[ -e hamsa_jp451.zip ] && exit 0"
     - unzip -q mutated_jp451.zip
     - l_dev=$(sudo losetup -P -f --show sd-blob-b01.img)
     - echo $l_dev
@@ -102,6 +103,7 @@ add-hamsa:
   cache:
     - paths: 
       - build_img/mutated_jp451.zip
+      - build_img/hamsa_jp451.zip
 
 
 deploy-job:      # This job runs in the deploy stage.
