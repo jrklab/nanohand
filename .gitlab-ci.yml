@@ -106,12 +106,20 @@ add-hamsa:
       - build_img/hamsa_jp451.zip
 
 
-deploy-job:      # This job runs in the deploy stage.
-  stage: deploy  # It only runs when the jobs in the test stage complete successfully.
+deploy:
+  stage: deploy
   script:
     - echo "Doing the deploy"
     - hostname
     - echo $USER
     - echo $PWD
+    - ls
+    - cd build_img
+    - ls
+    - "[ -e hamsa_jp451.zip ]"
+    - "echo -e 'put hamsa_jp451.zip releases/hamsa_jp451.zip' | sftp -P 23 u274840@u274840.your-storagebox.de"
   tags:
     - tx2
+  cache:
+    - paths: 
+      - build_img/hamsa_jp451.zip
