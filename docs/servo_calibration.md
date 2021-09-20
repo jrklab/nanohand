@@ -44,9 +44,10 @@ We need these positions for the left, right, fully curled and fully
 extended of each finger.
 Left is furthest away from thumb. 
 
-You may find the curl servos us their full range, however the sideways 
+You may find the curl servos use their full range, however the sideways 
 movement will not.
 
+Having done this you will also need to determine the upper and lower limits for the wrist servo too, using a similar approach.
 
 
 

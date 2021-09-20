@@ -21,7 +21,7 @@ After flashing it, pop the SD card into the jetson nano and boot it up. You can 
 See [docs/disk_image.md](docs/disk_image.md) for how to reproduce this image.
 
 ### Firmware calibration
-At this point we will need to update the `src/cpp/Finger.h` file
+At this point we will need to update the `src/cpp/Finger.h` and `src/cpp/Wrist.h` files
 with your values noted down from [servo calibration](docs/servo_calibration.md)
 and then run `make` in `~/robothand/hamsa`:
 ```bash
