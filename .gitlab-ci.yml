@@ -95,17 +95,14 @@ add-hamsa:
     - sudo losetup -d $l_dev
     - rm -rf mnt
     - sync
+    - "[ -e hamsa_jp451.zip ] && rm hamsa_jp451.zip"
     - zip -q hamsa_jp451.zip sd-blob-b01.img
   tags:
     - tx2
   cache:
     paths: 
       - build_img/mutated_jp451.zip
-  artifacts:
-    paths:
       - build_img/hamsa_jp451.zip
-    expire_in: 1 day
-
 
 deploy:
   stage: deploy
@@ -121,3 +118,6 @@ deploy:
     - "echo -e 'put hamsa_jp451.zip releases/hamsa_jp451.zip' | sftp -P 23 u274840@u274840.your-storagebox.de"
   tags:
     - tx2
+  cache:
+    paths: 
+      - build_img/hamsa_jp451.zip
