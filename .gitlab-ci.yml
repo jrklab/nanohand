@@ -61,7 +61,6 @@ mutate-jp:       # This job runs in the build stage, which runs first.
     - tx2
   cache:
     paths: 
-      - build_img/jetson-nano-jp451-sd-card-image.zip
       - build_img/mutated_jp451.zip
 
 add-hamsa:
