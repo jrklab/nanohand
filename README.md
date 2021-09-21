@@ -45,6 +45,11 @@ python3 hamsa/poses.py
 
 In this section we explain how to implement the mimicking demo, where the robot hand will copy a gesture that it views through the camera. The performance of the image recognition model seems to depend quite heavily on the lighting and background to the human hand. See [docs/image_recognition.md](docs/image_recognition.md) for some examples. 
 
+Before we get started with the demo there is one last thing to be done. As documented on the [trt_pose_hand](https://github.com/NVIDIA-AI-IOT/trt_pose_hand) site, we must download the model weight from [here](https://drive.google.com/file/d/1NCVo0FiooWccDzY7hCc5MAKaoUpts3mo/view?usp=sharing) and then move it to the following directory: `~/robothand/trt_pose_hand/model/`. This moving can be done, for example, with the following command:
+```bash
+cp ~/Downloads/hand_pose_resnet18_att_244_244.pth ~/robothand/trt_pose_hand/model
+```
+
 You can either run the mimicking demo from the console or within a jupyter notebook.  
 
 ### Console
