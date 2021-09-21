@@ -60,7 +60,7 @@ mutate-jp:       # This job runs in the build stage, which runs first.
   tags:
     - tx2
   cache:
-    - paths: 
+    paths: 
       - build_img/jetson-nano-jp451-sd-card-image.zip
       - build_img/mutated_jp451.zip
 
@@ -76,7 +76,6 @@ add-hamsa:
     - mkdir -p build_img/mnt
     - cd build_img
     - ls
-    - "[ -e hamsa_jp451.zip ] && exit 0"
     - unzip -q mutated_jp451.zip
     - l_dev=$(sudo losetup -P -f --show sd-blob-b01.img)
     - echo $l_dev
@@ -101,9 +100,12 @@ add-hamsa:
   tags:
     - tx2
   cache:
-    - paths: 
+    paths: 
       - build_img/mutated_jp451.zip
+  artifacts:
+    paths:
       - build_img/hamsa_jp451.zip
+    expire_in: 1 day
 
 
 deploy:
@@ -120,6 +122,3 @@ deploy:
     - "echo -e 'put hamsa_jp451.zip releases/hamsa_jp451.zip' | sftp -P 23 u274840@u274840.your-storagebox.de"
   tags:
     - tx2
-  cache:
-    - paths: 
-      - build_img/hamsa_jp451.zip
