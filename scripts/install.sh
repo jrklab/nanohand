@@ -61,6 +61,4 @@ sudo cp $jetcam_file $jetcam_path
 [ -e trt_pose_hand ] && rm -rf trt_pose_hand
 git clone https://github.com/NVIDIA-AI-IOT/trt_pose_hand
 sudo apt-get install gfortran libopenblas-dev liblapack-dev
-pip3 install gdown scikit-learn==0.23.2
-gdown https://drive.google.com/uc?id=1NCVo0FiooWccDzY7hCc5MAKaoUpts3mo
-mv hand_pose_resnet18_att_244_244.pth trt_pose_hand/model
+pip3 install scikit-learn==0.23.2
