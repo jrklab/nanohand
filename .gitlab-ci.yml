@@ -28,7 +28,7 @@ mutate-jp:
     - mkdir -p build_img/mnt
     - cd build_img
     - ls
-    - "[ -e mutated_jp451.zip ] && exit 0"
+    - "[ -e mutated_jp451.img ] && exit 0"
     - "wget -q 
       https://developer.nvidia.com/embedded/l4t/r32_release_v5.1/r32_release_v5.1/jeston_nano/jetson-nano-jp451-sd-card-image.zip"
     - unzip -q jetson-nano-jp451-sd-card-image.zip
@@ -53,12 +53,12 @@ mutate-jp:
     - sudo losetup -d $l_dev
     - rm -rf mnt
     - sync
-    - zip mutated_jp451.zip sd-blob-b01.img
+    - mv sd-blob-b01.img mutated_jp451.img
   tags:
     - tx2
   cache:
     paths: 
-      - build_img/mutated_jp451.zip
+      - build_img/mutated_jp451.img
 
 add-hamsa:
   stage: add-hamsa
@@ -72,8 +72,7 @@ add-hamsa:
     - mkdir -p build_img/mnt
     - cd build_img
     - ls
-    - unzip -q mutated_jp451.zip
-    - l_dev=$(sudo losetup -P -f --show sd-blob-b01.img)
+    - l_dev=$(sudo losetup -P -f --show mutated_jp451.img)
     - echo $l_dev
     - sudo mount ${l_dev}p1 mnt
     - sudo mount --bind /run/resolvconf/resolv.conf mnt/run/resolvconf/resolv.conf
@@ -92,14 +91,14 @@ add-hamsa:
     - sudo losetup -d $l_dev
     - rm -rf mnt
     - sync
-    - "[ -e hamsa_jp451.zip ] && rm hamsa_jp451.zip"
-    - zip -q hamsa_jp451.zip sd-blob-b01.img
+    - "[ -e hamsa_jp451.img ] && rm hamsa_jp451.img"
+    - cp mutated_jp451.img hamsa_jp451.img
   tags:
     - tx2
   cache:
     paths: 
-      - build_img/mutated_jp451.zip
-      - build_img/hamsa_jp451.zip
+      - build_img/mutated_jp451.img
+      - build_img/hamsa_jp451.img
 
 deploy:
   stage: deploy
@@ -111,10 +110,11 @@ deploy:
     - ls
     - cd build_img
     - ls
-    - "[ -e hamsa_jp451.zip ]"
+    - "[ -e hamsa_jp451.img ]"
+    - zip -q hamsa_jp451.zip hamsa_jp451.img
     - "echo -e 'put hamsa_jp451.zip releases/hamsa_jp451.zip' | sftp -P 23 u274840@u274840.your-storagebox.de"
   tags:
     - tx2
   cache:
     paths: 
-      - build_img/hamsa_jp451.zip
+      - build_img/hamsa_jp451.img
