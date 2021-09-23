@@ -1,4 +1,6 @@
+# Use `resize2fs` to actualise the partition resizing done as part of the yaml 
 resize2fs /dev/loop1p1
+# Get `apt-get` ready for the work it's about to do
 apt-get update
 cd /root
 mkdir -p build
