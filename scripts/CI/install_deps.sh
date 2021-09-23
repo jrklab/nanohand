@@ -47,8 +47,8 @@ then
 	[ -e torch2trt ] && rm -rf torch2trt
 	git clone https://github.com/NVIDIA-AI-IOT/torch2trt
 	cd torch2trt
-	# sudo python3 setup.py install --plugins
-	sudo python3 setup.py install
+	sudo python3 setup.py install --plugins
+	# sudo python3 setup.py install
 	cd ../
 fi
 if ! `python3 -c 'import trt_pose' 2> /dev/null`
