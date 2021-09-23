@@ -42,9 +42,6 @@ mutate-jp:
     - sudo mount --bind /dev mnt/dev
     - sudo mount --bind /proc mnt/proc
     - sudo cp ../scripts/CI/install_deps.sh mnt/root/install_deps.sh
-    - sudo mkdir mnt/etc/skel/robothand
-    - sudo mkdir mnt/etc/skel/robothand/hamsa
-    - sudo cp -r ../.git mnt/etc/skel/robothand/hamsa/
     - sudo chroot mnt/ /root/install_deps.sh 1> /dev/null
     - sudo umount mnt/run/resolvconf/resolv.conf
     - sudo umount mnt/dev
