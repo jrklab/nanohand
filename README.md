@@ -20,7 +20,7 @@ Before we begin installing the software on the jetson, we must first note down w
 * fully to the left
 * fully to the right
 
-and similarly for the other fingers/thumb. This is easiest to do using the FD SCServo Debug GUI that you used earlier when building the hand. Plug your hand into the windows machine and follow the instructions in [docs/disk_image.md](docs/disk_image.md).
+and similarly for the other fingers/thumb. This is easiest to do using the FD SCServo Debug GUI that you used earlier when building the hand. Plug your hand into the windows machine and follow the instructions in [docs/servo_calibration.md](docs/servo_calibration.md).
 
 The servo positions that you note down will then be used in "Firmware calibration" to update the firmware.
 
