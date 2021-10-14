@@ -29,6 +29,8 @@ cd ~/robothand/hamsa
 make
 ```
 
+If you find that you have to edit this file again later you will again need to run `make` in the same directory.
+
 ## Setting up the hand
 Power the servos by plugging in the barrel connector to the URT-1 board. Connect the URT-1 board to the jetson using a microUSB to USB cable. If you have successfully powered the servos then the board will have one light shining, else it will be two.
 
