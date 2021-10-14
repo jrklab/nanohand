@@ -11,7 +11,21 @@ Hamsa also contains a python module for running a mimicking demo, where the robo
 
 Examples of these gestures are shown [here](https://github.com/NVIDIA-AI-IOT/trt_pose_hand/blob/main/images/gesture_classification.gif).
 
+## Calibration preparation
+
+Before we begin installing the software on the jetson, we must first note down what servo positions correspond to the figure ranges. In other words, what servo positions corresponds to the little finger:
+
+* fully curled 
+* fully extended
+* fully to the left
+* fully to the right
+
+and similarly for the other fingers/thumb. This is easiest to do using the FD SCServo Debug GUI that you used earlier when building the hand. Plug your hand into the windows machine and follow the instructions in [docs/disk_image.md](docs/disk_image.md).
+
+The servo positions that you note down will then be used in "Firmware calibration" to update the firmware.
+
 ## Installation
+
 For the mimicking demo, in order to detect what gesture the hand sees before it, we use the [trt_pose_hand](https://github.com/NVIDIA-AI-IOT/trt_pose_hand) model. This depends on [trt_pose](https://github.com/NVIDIA-AI-IOT/trt_pose) (which itself has a tree of dependencies). To use the CSI camera we will also need [jetcam](https://github.com/NVIDIA-AI-IOT/jetcam) and to open the notebooks we need to install [JupyterLab](https://jupyter.org/). 
 
 We have created an image of the nano JetPack 4.5.1 with the above packages already installed. Find it [here](link_goes_here) and flash it onto a 32 GB (or higher) SD card using a tool such as [Etcher](https://www.balena.io/etcher/). 
@@ -21,6 +35,7 @@ After flashing it, pop the SD card into the jetson nano and boot it up. You can 
 See [docs/disk_image.md](docs/disk_image.md) for how to reproduce this image.
 
 ### Firmware calibration
+
 At this point we will need to update the `src/cpp/Finger.h` and `src/cpp/Wrist.h` files
 with your values noted down from [servo calibration](docs/servo_calibration.md)
 and then run `make` in `~/robothand/hamsa`:
