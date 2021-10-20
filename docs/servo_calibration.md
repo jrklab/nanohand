@@ -42,12 +42,15 @@ to reduce the load and therefore the stress and heat of the servo.
 
 We need these positions for the left, right, fully curled and fully
 extended of each finger.
-Left is furthest away from thumb. 
+Left is furthest away from thumb. Also, please note down the IDs of 
+each servo along with which finger they correspond to and whether or not
+they correspond to 'wiggling' or 'curling'.
 
 You may find the curl servos use their full range, however the sideways 
 movement will not.
 
-Having done this you will also need to determine the upper and lower limits for the wrist servo too, using a similar approach.
+Having done this you will also need to determine the upper and lower 
+limits for the wrist servo too, using a similar approach.
 
 
 

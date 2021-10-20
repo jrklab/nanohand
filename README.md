@@ -13,14 +13,14 @@ Examples of these gestures are shown [here](https://github.com/NVIDIA-AI-IOT/trt
 
 ## Calibration preparation
 
-Before we begin installing the software on the jetson, we must first note down what servo positions correspond to the figure ranges. In other words, what servo positions corresponds to the little finger:
+Before we begin installing the software on the jetson, we must first note down what servo positions correspond to the movement ranges of the fingers. In other words, what servo positions corresponds to the little finger:
 
 * fully curled 
 * fully extended
 * fully to the left
 * fully to the right
 
-and similarly for the other fingers/thumb. This is easiest to do using the FD SCServo Debug GUI that you used earlier when building the hand. Plug your hand into the windows machine and follow the instructions in [docs/servo_calibration.md](docs/servo_calibration.md).
+and similarly for the other fingers/thumb. We will also need to note down the IDs of each servo. All this is easiest to do using the FD SCServo Debug GUI that you used earlier when building the hand. Plug your hand into the windows machine and follow the instructions in [docs/servo_calibration.md](docs/servo_calibration.md).
 
 The servo positions that you note down will then be used in "Firmware calibration" to update the firmware.
 
