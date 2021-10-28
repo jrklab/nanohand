@@ -2,14 +2,14 @@
 
 Hamsa is the software required to control a robot hand built by [The Robot Studio](https://www.therobotstudio.com/), developed in collaboration with [Silicon Highway](https://www.siliconhighwaydirect.com/). It is designed to run on linux. The software consists in a cpp library (that communicates with the servos over serial) and python bindings for said library.
 
-Hamsa also contains a python module for running a mimicking demo, where the robot hand can copy one of five gestures that it sees through the camera:
+Hamsa also contains a python module for running a mimicking demo, where the robot hand can copy one of [five gestures](https://github.com/NVIDIA-AI-IOT/trt_pose_hand/blob/main/images/gesture_classification.gif) that it sees through the camera:
 * Stop (open palm)
 * Fist
 * OK
 * Peace
 * Pan (index pointing)
 
-Examples of these gestures are shown [here](https://github.com/NVIDIA-AI-IOT/trt_pose_hand/blob/main/images/gesture_classification.gif).
+In what follows we explain how to install hamsa, run the demo and also use the firmware to control the hand more generally. We have also created a video tutorial where we run through these first two sections here: http://www.youtube.com/watch?v=IdFhGY28z0I
 
 ## Calibration preparation
 
