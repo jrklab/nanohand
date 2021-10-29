@@ -11,7 +11,7 @@ Hamsa also contains a python module for running a mimicking demo, where the robo
 
 In what follows we explain how to install hamsa, run the demo and also use the firmware to control the hand more generally. We have also created a video tutorial where we run through these first two sections:
 
-[![YouTube link](http://img.youtube.com/vi/IdFhGY28z0I/mq1.jpg)](http://www.youtube.com/watch?v=IdFhGY28z0I "Video Tutorial")
+[![YouTube link](docs/tutorial_thumbnail.jpg)](http://www.youtube.com/watch?v=IdFhGY28z0I "Video Tutorial")
 
 ## Calibration preparation
 
