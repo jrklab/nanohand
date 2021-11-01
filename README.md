@@ -28,7 +28,7 @@ The servo positions that you note down will then be used in "Firmware calibratio
 
 ## Installation
 
-For the mimicking demo, in order to detect what gesture the hand sees before it, we use the [trt_pose_hand](https://github.com/NVIDIA-AI-IOT/trt_pose_hand) model. This depends on [trt_pose](https://github.com/NVIDIA-AI-IOT/trt_pose) (which itself has a tree of dependencies). To use the CSI camera we will also need [jetcam](https://github.com/NVIDIA-AI-IOT/jetcam) and to open the notebooks we need to install [JupyterLab](https://jupyter.org/). 
+For the mimicking demo, in order to detect what gesture the hand sees before it, we use the [trt_pose_hand](https://github.com/NVIDIA-AI-IOT/trt_pose_hand) model (see [docs/Attributions.md](docs/Attributions.md) for license and copyright notice). This depends on [trt_pose](https://github.com/NVIDIA-AI-IOT/trt_pose) (which itself has a tree of dependencies). To use the CSI camera we will also need [jetcam](https://github.com/NVIDIA-AI-IOT/jetcam) and to open the notebooks we need to install [JupyterLab](https://jupyter.org/). 
 
 We have created an image of the nano JetPack 4.5.1 with the above packages already installed. Find it [here](https://nx20440.your-storageshare.de/s/oFcbbYfnmYaddgF) and flash it onto a 32 GB (or higher) SD card using a tool such as [Etcher](https://www.balena.io/etcher/). 
 
