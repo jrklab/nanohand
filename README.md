@@ -13,6 +13,8 @@ In what follows we explain how to install hamsa, run the demo and also use the f
 
 [![YouTube link](docs/tutorial_thumbnail.jpg)](http://www.youtube.com/watch?v=IdFhGY28z0I "Video Tutorial")
 
+**Note: If you have any problems installing hamsa please create an issue (using the tab on the left-hand side) and inform me of the problem.**
+
 ## Calibration preparation
 
 Before we begin installing the software on the jetson, we must first note down what servo positions correspond to the movement ranges of the fingers. In other words, what servo positions corresponds to the little finger:
