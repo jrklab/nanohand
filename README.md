@@ -77,23 +77,16 @@ You can either run the mimicking demo from the console or within a jupyter noteb
 
 ### Console
 
-Open a python console in `~/robothand/hamsa/src`:  
+Open up a terminal and then open a python console with the following command:  
 ```bash
-cd ~/robothand/hamsa/src
 python3
 ```
-We need to add the directory containing the the `trt_pose_hand` model
-the system path to be able to import it  
-```python
-import sys
-sys.path.append('../../trt_pose_hand/')
-```
-Now we can import mimic and hamsa
+Now import the firmware and the mimicing demo from hamsa:
 ```python
 from hamsa import mimic
 from hamsa import firmware
 ```
-before we can run mimic we need to setup a few things, 
+Before we can run mimic we need to setup a few things, 
 first we shall get an instance of the model (this takes a few
 minutes to load).  
 **Note** this command requires internet access. 
