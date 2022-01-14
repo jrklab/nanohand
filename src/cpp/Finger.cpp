@@ -84,21 +84,6 @@ int Finger::wiggle(float percentage, int time){ // 1 = fully right, 0 = fully le
     return servos.WritePos(wiggle_id,  servoPosition,  time);
 }
 
-int Finger::get_curl_temp() {
-    return servos.ReadTemper(curl_id);
-}
-
-int Finger::get_wiggle_temp() {
-    return servos.ReadTemper(wiggle_id);
-}
-
-int Finger::get_curl_load() {
-    return servos.ReadLoad(curl_id);
-}
-
-int Finger::get_wiggle_load() {
-    return servos.ReadLoad(wiggle_id);
-}
 
 float Finger::get_curl_pos() {
     float percentage;

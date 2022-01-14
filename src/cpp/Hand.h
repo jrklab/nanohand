@@ -28,30 +28,6 @@ class Hand {
         int wiggle_thumb(float, int);
         int curl_wrist(float, int);
 
-        int curl_pinky_heat();
-        int wiggle_pinky_heat();
-        int curl_ring_heat();
-        int wiggle_ring_heat();
-        int curl_middle_heat();
-        int wiggle_middle_heat();
-        int curl_index_heat();
-        int wiggle_index_heat();
-        int curl_thumb_heat();
-        int wiggle_thumb_heat();
-        int wrist_heat();
-
-        int curl_pinky_load();
-        int wiggle_pinky_load();
-        int curl_ring_load();
-        int wiggle_ring_load();
-        int curl_middle_load();
-        int wiggle_middle_load();
-        int curl_index_load();
-        int wiggle_index_load();
-        int curl_thumb_load();
-        int wiggle_thumb_load();
-        int wrist_load();
-
         float curl_pinky_pos();
         float wiggle_pinky_pos();
         float curl_ring_pos();

@@ -15,8 +15,6 @@ class Wrist {
         int curl(float, int);
         int wiggle(float, int);
 
-        int get_temp();
-        int get_load();
         float get_pos();
 
     private:

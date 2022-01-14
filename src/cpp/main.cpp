@@ -4,9 +4,7 @@ int main(){
   
   Hand Thing;
   Thing.setup_servos();
-  // Thing.curlPinky();
-  Thing.idle();
-//  Thing.printCurrentPos();
+  // Do some stuff here
   return 0;
 
 }

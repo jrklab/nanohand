@@ -55,11 +55,6 @@ class Finger {
         Finger(SCServo&, Fingers_Enum); 
         int curl(float, int);
         int wiggle(float, int);
-        int get_curl_temp();
-        int get_wiggle_temp();
-
-        int get_curl_load();
-        int get_wiggle_load();
 
         float get_curl_pos();
         float get_wiggle_pos();
