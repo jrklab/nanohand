@@ -49,22 +49,22 @@ def run_mimic(hand, recognition_model, camera_and_container):
             if long_enough and (this_gesture is not current_gesture):
                 print(f'Current gesture: {this_gesture}'.ljust(30), end='\r')
                 if this_gesture == 'fist':
-                    Poses.fist(hand, 700)
+                    Poses.fist(700)
                     current_gesture = this_gesture
                 if this_gesture == 'stop':
-                    Poses.idle(hand, 700)
+                    Poses.idle(700)
                     current_gesture = this_gesture
                 if this_gesture == 'ok':
-                    Poses.ok(hand, 700)
+                    Poses.ok(700)
                     current_gesture = this_gesture
                 if this_gesture == 'peace':
-                    Poses.peace(hand, 700)
+                    Poses.peace(700)
                     current_gesture = this_gesture
                 if this_gesture == 'pan':
-                    Poses.pan(hand, 700)
+                    Poses.pan(700)
                     current_gesture = this_gesture
     except KeyboardInterrupt:
-        Poses.idle(hand, 700)
+        Poses.idle(700)
         camera_and_container["camera"].running = False
         print('Camera off'.ljust(30))
 

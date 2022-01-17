@@ -40,15 +40,10 @@ See [docs/disk_image.md](docs/disk_image.md) for how to reproduce this image.
 
 ### Firmware calibration
 
-At this point we will need to update the `src/cpp/Finger.h` and `src/cpp/Wrist.h` files
-with your values noted down from [servo calibration](docs/servo_calibration.md)
-and then run `make` in `~/robothand/hamsa`:
-```bash
-cd ~/robothand/hamsa
-make
-```
+At this point we will need to update the hamsa config file
+with your values noted down from [servo calibration](docs/servo_calibration.md). This config file is located at `~/robothand/hamsa/hamsa.config`. Here the `~` means your home directory. So, for example, if your username is jeff then the config file will be at `/home/jeff/robothand/hamsa/hamsa.conifg`.
 
-If you find that you have to edit this file again later you will again need to run `make` in the same directory.
+The config file is divided into sections, one for each servo (and so two for each finger plus the wrist). File out the values in each section.
 
 ## Setting up the hand
 Power the servos by plugging in the barrel connector to the URT-1 board. Connect the URT-1 board to the jetson using a microUSB to USB cable. If you have successfully powered the servos then the board will have one light shining, else it will be two.
