@@ -10,6 +10,7 @@ apt-get install -y \
 		libopenblas-base \
 		libopenmpi-dev \
 		libjpeg-dev \
+		libzmq3-dev \
 		zlib1g-dev \
 		libpython3-dev \
 		libavcodec-dev \
@@ -23,7 +24,7 @@ apt-get install -y \
 # Python packages
 apt-get install -y python3-pip python3-numpy python3-tqdm python3-traitlets python3-ipywidgets cython3
 apt-get install -y python3-matplotlib
-pip3 install pycocotools scikit-learn==0.23.2 pybind11
+pip3 install pycocotools scikit-learn==0.23.2 pybind11 notebook
 # Jetson flavoured torch and torchvision
 if ! `python3 -c 'import torch' 2> /dev/null`
 then 
