@@ -1,5 +1,7 @@
 from jetcam.utils import bgr8_to_jpeg
+from os.path import expandvars
 
+image_path = expandvars("$HOME/robothand/hamsa/jetcam.jpeg")
 
 def get_gesture(recognition_model, camera_and_container):
     image = camera_and_container["camera"].value
@@ -18,6 +20,6 @@ def get_gesture(recognition_model, camera_and_container):
     recognition_model.preprocess_data.print_label(image, recognition_model.preprocess_data.prev_queue, recognition_model.gesture_type)
     camera_and_container["image_w"].value = bgr8_to_jpeg(image)
     ## write image to file (used for debugging, perfectly safe to comment out the bellow 2 lines)
-    with open('jetcam.jpeg', 'wb') as f:
+    with open(image_path, 'wb') as f:
         f.write(camera_and_container["image_w"].value)
     return recognition_model.gesture_type[gesture_joints-1]

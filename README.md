@@ -107,7 +107,7 @@ When you are done run `Ctl+C` to stop the command.
 Whilst the command is running you will probably want to view what the camera sees. To do this run the following in a separate terminal:
 
 ```bash
-feh -R 1 ~/robothand/hamsa/src/jetcam.jpeg
+feh -R 1 ~/robothand/hamsa/jetcam.jpeg
 ```
 
 We specify a low refresh rate of 1 s (using `-R 1`) to try and avoid memory issues.
