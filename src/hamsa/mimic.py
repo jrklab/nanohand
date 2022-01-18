@@ -1,5 +1,6 @@
+from os.path import expandvars
 import sys
-trt_hand_dir = '../../trt_pose_hand/'
+trt_hand_dir = expandvars("$HOME/robothand/trt_pose_hand")
 sys.path.append(trt_hand_dir)
 
 from hamsa import poses as Poses

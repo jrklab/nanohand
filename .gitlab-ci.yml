@@ -84,6 +84,7 @@ add-hamsa:
     - sudo chroot mnt/ <<'EOF'
     - cd /etc/skel/robothand/hamsa/
     - git reset --hard HEAD
+    - python3 setup.py install
     - EOF
     - sudo umount mnt/run/resolvconf/resolv.conf
     - sudo umount mnt/dev
