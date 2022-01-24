@@ -32,7 +32,7 @@ def get_camera_and_container(hand_model):
 
 
 
-def run_mimic(hand, recognition_model, camera_and_container):
+def run_mimic(recognition_model, camera_and_container):
     try:
         camera_and_container["camera"].running = True
         print(f'Possible gestures: {recognition_model.gesture_type}')
