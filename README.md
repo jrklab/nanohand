@@ -78,8 +78,7 @@ python3
 ```
 Now import the firmware and the mimicing demo from hamsa:
 ```python
-from hamsa import mimic
-from hamsa import firmware
+from hamsa import mimic, firmware
 ```
 Before we can run mimic we need to setup a few things, 
 first we shall get an instance of the model (this takes a few
@@ -94,13 +93,9 @@ Then we setup the camera
 ```python
 camera_and_container = mimic.get_camera_and_container(hand_model)
 ```
-get an instance of the hand
-```python
-hand = firmware.Hand()
-```
 And finally run mimic! This will activate the camera and begin detecting any hand poses it sees. If it sees one of the five listed above the robot hand will mimic that pose.
 ```python
-mimic.run_mimic(hand, hand_model, camera_and_container)
+mimic.run_mimic(hand_model, camera_and_container)
 ```
 When you are done run `Ctl+C` to stop the command.  
 
@@ -118,17 +113,14 @@ To run the mimicking demo from the notebook, open it up:
 jupyter notebook ~/robothand/hamsa/notebooks/gesture_mimick.ipynb
 ```
 Run each cell in order. The final one actually initiates the demo.
+
+
 ## Hamsa
 For those of you who wish to go beyond the mimicking demo, we detail here how to use hamsa more generally.
-As with the demo, we must import the `hamsa` firmware:
-```python
-from hamsa import firmware
-```
 
-Then create the object we will use to control the hand (here we call the object `hand`):
-
+We must first import the `hand` submodule from `hamsa`:
 ```python
-hand = firmware.Hand()
+from hamsa import hand
 ```
 
 Each finger has two servos associated with it: one for curling it and one for wiggling it (i.e. moving it from side-to-side). Let's consider each in turn.
