@@ -79,12 +79,12 @@ add-hamsa:
     - sudo mount --bind /run/resolvconf/resolv.conf mnt/run/resolvconf/resolv.conf
     - sudo mount --bind /dev mnt/dev
     - sudo mount --bind /proc mnt/proc
-    - sudo mkdir -p mnt/etc/skel/robothand/hamsa
-    - sudo cp -r ../.git mnt/etc/skel/robothand/hamsa/
+    - sudo rm -rf mnt/etc/skel/robothand/hamsa
     - sudo chroot mnt/ <<'EOF'
-    - cd /etc/skel/robothand/hamsa/
-    - git reset --hard HEAD
-    - python3 setup.py install
+    - cd /etc/skel/robothand/
+    - git clone https://gitlab.com/robot-nano-hand/hamsa.git
+    - cd hamsa
+    - pip3 install .
     - EOF
     - sudo umount mnt/run/resolvconf/resolv.conf
     - sudo umount mnt/dev
