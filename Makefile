@@ -19,4 +19,4 @@ $(BINARY) : $(CPP_OBJ) src/cpp/main.cpp
 clean :
 	rm -rf .build $(BINARY)
 
-.PHONY : all clean
+.PHONY : clean
