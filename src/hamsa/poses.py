@@ -16,7 +16,6 @@ def clear_thumb():
 
 
 def flick_up(fingers, time):
-    hand.curl_wrist(0.65, time)
     for fin in fingers:
         if fin is 'pinky':
             hand.curl_pinky(1, time)
@@ -56,7 +55,6 @@ def ok(time):
     sleep(delay)
     hand.wiggle_thumb(.6, time)
     hand.curl_thumb(.13, time)
-    hand.curl_wrist(.6, 400)
 
 def peace(time):
     clear_thumb()
@@ -72,7 +70,6 @@ def peace(time):
     sleep(delay)
     hand.wiggle_thumb(.5, time)
     hand.curl_thumb(0, time)
-    hand.curl_wrist(.6, 400)
 
 
 def pan(time):
@@ -89,7 +86,6 @@ def pan(time):
     sleep(delay)
     hand.wiggle_thumb(.5, time)
     hand.curl_thumb(0, time)
-    hand.curl_wrist(.6, 400)
 
 
 def idle(time):
@@ -99,7 +95,6 @@ def idle(time):
     hand.wiggle_thumb(0, 100)
     hand.curl_thumb(1, time)
     sleep(.3)
-    hand.curl_wrist(.6, 100)
 
 # toto improve the bellow 3 to guarantee i get the correct pose (note I don't curl to fist every time, 
 # and I don't put the thumb back
