@@ -32,7 +32,7 @@ The servo positions that you note down will then be used in "Firmware calibratio
 
 For the mimicking demo, in order to detect what gesture the hand sees before it, we use the [trt_pose_hand](https://github.com/NVIDIA-AI-IOT/trt_pose_hand) model (see [docs/Attributions.md](docs/Attributions.md) for license and copyright notice). This depends on [trt_pose](https://github.com/NVIDIA-AI-IOT/trt_pose) (which itself has a tree of dependencies). To use the CSI camera we will also need [jetcam](https://github.com/NVIDIA-AI-IOT/jetcam) and to open the notebooks we need to install [JupyterLab](https://jupyter.org/). 
 
-We have created an image of the nano JetPack 4.5.1 with the above packages already installed. Please download the latest version from [here](https://nx20440.your-storageshare.de/s/6rBMSipTmJkG6Cb) and flash it onto a 32 GB (or higher) SD card using a tool such as [Etcher](https://www.balena.io/etcher/). 
+We have created an image of the nano JetPack 4.5.1 with the above packages already installed. Please download the latest version from [here](https://nx20440.your-storageshare.de/s/mBeDso6rkKK9o3f) and flash it onto a 32 GB (or higher) SD card using a tool such as [Etcher](https://www.balena.io/etcher/). 
 
 After flashing it, pop the SD card into the jetson nano and boot it up. Plug in a keyboard, mouse and monitor directly into the jetson and then follow the on-screen prompts to setup the OS (in principle you could also do this in [headless mode](https://www.jetsonhacks.com/2019/08/21/jetson-nano-headless-setup/)). Having done this you should then be able to find `hamsa` (and `trt_pose_hand`) in the directory `robothand`, which will be in your home directory.
 
