@@ -2,7 +2,7 @@
 
 The SHA-256 hash for hamsa_v2.zip is the following: 
 
-`b86ed9d36f708b11071ce597aab4d110126f636d5340df2167a3e313b33a6442`
+`52d98766b5f340f5df3e77287b2a825d278c62318d5b3a5b8bf4af2e67063752`
 
 Verify that one of the following commands gives you the same hash.
 
