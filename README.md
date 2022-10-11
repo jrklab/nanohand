@@ -1,3 +1,7 @@
+# Maintainership of this project has finished
+
+For any questions please contact info@robotnanohand.com
+
 # Hamsa
 
 Hamsa is the software required to control a robot hand built by [The Robot Studio](https://www.therobotstudio.com/), developed in collaboration with [Silicon Highway](https://www.siliconhighwaydirect.com/). It is designed to run on linux. The software consists in a cpp library (that communicates with the servos over serial) and python bindings for said library.
@@ -12,8 +16,6 @@ Hamsa also contains a python module for running a mimicking demo, where the robo
 In what follows we explain how to install hamsa, run the demo and also use the firmware to control the hand more generally. We have also created a video tutorial where we run through these first two sections:
 
 [![YouTube link](docs/tutorial_thumbnail.jpg)](http://www.youtube.com/watch?v=IdFhGY28z0I "Video Tutorial")
-
-**Note: If you have any problems installing hamsa please create an issue (using the tab on the left-hand side) and inform me of the problem.**
 
 ## Calibration preparation
 
