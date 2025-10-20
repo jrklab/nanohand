@@ -16,6 +16,10 @@ This script is a GUI for basic hand control functions, as well as a few predefin
 git clone 
 cd nanohand
 pip install .
+# try the following one by one
+python src/util/scs_controller.py
+python src/util/hand_controller.py
+python src/hamsa/poses.py
 ```
 
 # Maintainership of this project has finished
