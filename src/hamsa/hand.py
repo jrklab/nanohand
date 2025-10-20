@@ -1,13 +1,24 @@
 # TODO: Lower the amount of duplicated code in this module
 
-from os.path import expandvars
+from os.path import expandvars, exists
 import yaml
 from hamsa import firmware
 import configparser
 
-hamsa_config = expandvars('$HOME/robothand/hamsa/hamsa.config')
-config = configparser.ConfigParser()
-config.read(hamsa_config)
+hamsa_config = expandvars('$HOME/Work/hamsa/hamsa.config') # this is specific to the directory
+
+if not exists(hamsa_config):
+    print(f"[WARNING] Config file not found at: {hamsa_config}")
+else:
+    config = configparser.ConfigParser()
+    config.read(hamsa_config)
+    print(f"[INFO] Config file loaded from: {hamsa_config}")
+"""     # Print all config values
+    for section in config.sections():
+        print(f"[{section}]")
+        for key, value in config[section].items():
+            print(f"{key} = {value}")
+        print()  # blank line for readability between sections """
 
 robo_hand = firmware.Hand()
 

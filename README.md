@@ -1,3 +1,23 @@
+# Added by jrklab
+
+This is forked from the original [nanohand repo](https://gitlab.com/robot-nano-hand/hamsa). A few scripts and files are modified to reflect my local hardware setup and make the bringup and testing easier. 
+
+## src/util/scs_controller.py
+
+This script is used to test the SCS servo motors with a GUI. Is was created to test the motor on Ubuntu environment, since I was not aware of any FeeTech motor tools on Linux. However, later I found [FT Servo Motor Debugger QT](https://github.com/Kotakku/FT_SCServo_Debug_Qt), which runs on Linux and is far more powerful. This script is less useful. 
+
+## src/util/hand_controller.py
+
+This script is a GUI for basic hand control functions, as well as a few predefined poses. 
+
+## How to run
+
+```bash
+git clone 
+cd nanohand
+pip install .
+```
+
 # Maintainership of this project has finished
 
 For any questions please contact info@robotnanohand.com
